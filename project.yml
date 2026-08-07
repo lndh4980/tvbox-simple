@@ -4,6 +4,7 @@ options:
   xcodeVersion: "15.0"
   groupSortPosition: top
   minimumXcodeGenVersion: "2.35"
+  projectFormat: "1.14"
 
 settings:
   base:
