@@ -43,6 +43,9 @@ jobs:
           # Fix objectVersion for Xcode 15 compatibility
           sed -i '' 's/objectVersion = 77/objectVersion = 54/' tvbox.xcodeproj/project.pbxproj
 
+      - name: Resolve Swift Packages
+        run: xcodebuild -resolvePackageDependencies -project tvbox.xcodeproj
+
       - name: Build iOS App (No Signing)
         run: |
           xcodebuild -project tvbox.xcodeproj \
