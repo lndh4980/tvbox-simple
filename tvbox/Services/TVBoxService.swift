@@ -162,10 +162,11 @@ class TVBoxService: ObservableObject {
             allChans.append(contentsOf: cat.channels)
         }
 
+        let finalChans = allChans
         await MainActor.run {
             self.rawCategories = cats
             self.categories = cats
-            self.allChannels = allChans
+            self.allChannels = finalChans
         }
     }
 

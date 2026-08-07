@@ -64,6 +64,13 @@ struct ChannelCategory: Codable, Identifiable, Hashable {
         }
     }
 
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(name, forKey: .name)
+        try container.encode(id, forKey: .id)
+        try container.encode(channels, forKey: .channels)
+    }
+
     enum CodingKeys: String, CodingKey {
         case name, id, channels, list
     }
