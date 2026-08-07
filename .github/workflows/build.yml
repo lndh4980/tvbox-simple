@@ -38,7 +38,10 @@ jobs:
         run: brew install xcodegen
 
       - name: Generate Xcode Project
-        run: xcodegen generate
+        run: |
+          xcodegen generate
+          # Fix objectVersion for Xcode 15 compatibility
+          sed -i '' 's/objectVersion = 77/objectVersion = 54/' tvbox.xcodeproj/project.pbxproj
 
       - name: Build iOS App (No Signing)
         run: |
