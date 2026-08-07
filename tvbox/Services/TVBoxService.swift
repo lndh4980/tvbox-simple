@@ -124,10 +124,14 @@ class TVBoxService: ObservableObject {
             allCats.append(defaultCat)
         }
 
+        // Copy to local for MainActor
+        let finalCats = allCats
+        let finalChans = allChans
+
         await MainActor.run {
-            self.rawCategories = allCats
-            self.allChannels = allChans
-            self.categories = allCats
+            self.rawCategories = finalCats
+            self.allChannels = finalChans
+            self.categories = finalCats
         }
     }
 

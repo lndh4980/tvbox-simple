@@ -43,6 +43,13 @@ struct ChannelCategory: Codable, Identifiable, Hashable {
 
     var key: String { "\(name)-\(id)" }
 
+    // Normal initializer
+    init(name: String, id: String, channels: [Channel]) {
+        self.name = name
+        self.id = id
+        self.channels = channels
+    }
+
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.name = try container.decodeIfPresent(String.self, forKey: .name) ?? ""
@@ -58,7 +65,7 @@ struct ChannelCategory: Codable, Identifiable, Hashable {
     }
 
     enum CodingKeys: String, CodingKey {
-        case name, id, channels
+        case name, id, channels, list
     }
 }
 
