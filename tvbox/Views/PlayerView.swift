@@ -100,8 +100,8 @@ class VLCPlayerViewController: UIViewController, VLCMediaPlayerDelegate {
     }
 
     private func setupPlayer() {
-        guard let videoView = videoView,
-              let media = VLCMedia(url: URL(string: url) ?? URL(string: "http://example.com")!) else { return }
+        guard let videoView = videoView else { return }
+        let media = VLCMedia(url: URL(string: url) ?? URL(string: "http://example.com")!)
 
         let player = VLCMediaPlayer()
         player.delegate = self
@@ -109,7 +109,7 @@ class VLCPlayerViewController: UIViewController, VLCMediaPlayerDelegate {
         player.media = media
 
         // Set options for streaming
-        media?.addOptions([
+        media.addOptions([
             "network-caching": 1000,
             "rtsp-tcp": true,
             "live-caching": 300,
@@ -126,7 +126,7 @@ class VLCPlayerViewController: UIViewController, VLCMediaPlayerDelegate {
             switch player.state {
             case .playing:
                 self.onStatusChange?(true)
-            case .error, .ended, .failed:
+            case .error, .ended:
                 self.onStatusChange?(false)
             default:
                 break

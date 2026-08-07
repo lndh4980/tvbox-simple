@@ -58,7 +58,7 @@ struct ChannelCategory: Codable, Identifiable, Hashable {
     }
 
     enum CodingKeys: String, CodingKey {
-        case name, id, channels, list
+        case name, id, channels
     }
 }
 
@@ -132,7 +132,7 @@ struct VodItem: Codable, Identifiable, Hashable {
     // Parse play sources and episodes
     var playSources: [(name: String, urls: [String])] {
         guard let playFrom = vodPlayFrom,
-              let playUrl = vodUrl,
+              let playUrl = vodPlayUrl,
               !playFrom.isEmpty, !playUrl.isEmpty else { return [] }
 
         let sources = playFrom.components(separatedBy: "$$$")

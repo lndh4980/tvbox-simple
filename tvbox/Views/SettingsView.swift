@@ -51,7 +51,7 @@ struct SettingsView: View {
                                 if service.isLoading {
                                     ProgressView()
                                         .progressViewStyle(CircularProgressViewStyle())
-                                        .margin(.leading, 8)
+                                        .padding(.leading, 8)
                                 }
                                 Spacer()
                             }
