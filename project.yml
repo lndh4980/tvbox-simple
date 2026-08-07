@@ -11,7 +11,7 @@ settings:
     DEVELOPMENT_TEAM: ""
 
 packages:
-  MobileVLCKitSPM:
+  VLCKitSPM:
     url: https://github.com/tylerjonesio/vlckit-spm
     from: 3.6.0
 
@@ -21,8 +21,7 @@ targets:
     platform: iOS
     deploymentTarget: "16.0"
     dependencies:
-      - package: MobileVLCKitSPM
-        product: MobileVLCKit
+      - package: VLCKitSPM
     sources:
       - path: tvbox
         excludes:
