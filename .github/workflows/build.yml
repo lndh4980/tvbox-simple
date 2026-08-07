@@ -34,15 +34,6 @@ jobs:
       - name: Verify Xcode
         run: xcodebuild -version
 
-      - name: Install XcodeGen
-        run: |
-          if ! command -v xcodegen &> /dev/null; then
-            brew install xcodegen
-          fi
-
-      - name: Generate Xcode Project
-        run: xcodegen generate
-
       - name: Build iOS App (No Signing)
         run: |
           xcodebuild -project tvbox.xcodeproj \
