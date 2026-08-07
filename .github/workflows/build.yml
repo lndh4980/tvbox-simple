@@ -6,25 +6,25 @@ on:
       xcode_version:
         description: 'Xcode version'
         required: false
-        default: '26.6.0'
+        default: '16.2'
         type: choice
         options:
-          - '26.6.0'
-          - '26.5.0'
-          - '26.4.0'
+          - '16.2'
+          - '16.1'
+          - '16.0'
 
 permissions:
   contents: write
 
 jobs:
   build:
-    runs-on: macos-26-arm64
+    runs-on: macos-14
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
       - name: Select Xcode
-        run: sudo xcode-select -s /Applications/Xcode-${{ inputs.xcode_version || '26.6.0' }}.app/Contents/Developer
+        run: sudo xcode-select -s /Applications/Xcode-${{ inputs.xcode_version || '16.0' }}.app/Contents/Developer
 
       - name: Verify Xcode
         run: xcodebuild -version
