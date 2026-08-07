@@ -64,9 +64,8 @@ jobs:
           cp -r tvbox.app Payload/
           cd Payload && ln -sf "Frameworks" ".frameworks" 2>/dev/null || true
           cd ..
-          zip -r ../TVBox-TrollStore.ipa Payload
-          cd ..
-          ls -la TVBox-TrollStore.ipa
+          zip -r ${{ github.workspace }}/TVBox-TrollStore.ipa Payload
+          ls -la ${{ github.workspace }}/TVBox-TrollStore.ipa
 
       - name: Compute Checksum
         id: checksum
