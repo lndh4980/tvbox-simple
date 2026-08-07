@@ -1,9 +1,8 @@
 name: tvbox
 options:
   bundleIdPrefix: com.tvbox
-  xcodeVersion: "16.0"
+  xcodeVersion: "15.4"
   groupSortPosition: top
-  projectFormat: "1.14"
 
 settings:
   base:
